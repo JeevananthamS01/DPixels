@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #ffffff;
+  --color-surface: #f6f6f4;
+  --color-ink: #171717;
+  --color-muted: #777777;
+  --color-border: #e8e8e5;
+
+  --font-display: var(--font-instrument), serif;
+  --font-body: var(--font-work-sans), sans-serif;
+}
+
+:root {
+  color-scheme: light;
+
+  --page-width: 1440px;
+  --page-padding: 48px;
+
+  --font-heading: var(--font-instrument), serif;
+  --font-paragraph: var(--font-work-sans), sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-paragraph);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+nav,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-paragraph);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: #171717;
+  color: #ffffff;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-padding: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-padding: 20px;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee var(--duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track.marquee-reverse {
+  animation-direction: reverse;
+}
+
+.cube-grid-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='84' viewBox='0 0 96 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23171717' stroke-width='1' stroke-opacity='.24'%3E%3Cpath d='M24 1 48 15 72 1 96 15 72 29 48 15 24 29 0 15 24 1Z'/%3E%3Cpath d='M0 15v28l24 14 24-14V15M48 15v28l24 14 24-14V15M24 29v28l24 14 24-14V29'/%3E%3Cpath d='M0 43 24 57 48 43 72 57 96 43M0 71 24 85 48 71 72 85 96 71'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 84px;
+  background-repeat: repeat;
+  transform: translate3d(var(--mouse-x, 0), var(--mouse-y, 0), 0);
+  transition: transform 0.4s ease-out;
+}
+
+.cube-grid-glow {
+  animation: cube-grid-float 8s ease-in-out infinite alternate;
+}
+
+@keyframes cube-grid-float {
+  from {
+    scale: 0.9;
+  }
+  to {
+    scale: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube-grid-glow {
+    animation: none;
+  }
+}
+
+
+.team-card-glow {
+  background: linear-gradient(
+    135deg,
+    rgba(185, 205, 45, 0.85),
+    rgba(185, 205, 45, 0.12) 35%,
+    rgba(185, 205, 45, 0.45) 70%,
+    rgba(185, 205, 45, 0.85)
+  );
+  box-shadow:
+    0 0 15px rgba(185, 205, 45, 0.12),
+    0 0 40px rgba(185, 205, 45, 0.06);
+  transition: box-shadow 0.5s ease;
+}
+
+.team-card-glow:hover {
+  box-shadow:
+    0 0 20px rgba(185, 205, 45, 0.3),
+    0 0 55px rgba(185, 205, 45, 0.16);
+}
+
+.team-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.team-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.team-card-front {
+  transform: rotateY(0deg);
+}
+
+.team-card-back {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .team-card-glow:hover .team-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .team-card-glow {
+    box-shadow: 0 0 18px rgba(185, 205, 45, 0.14);
+  }
+
+  .team-card-inner {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    transform: none;
+  }
+
+  .team-card-face {
+    position: relative;
+    inset: auto;
+    transform: none;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+  }
+
+  .team-card-front {
+    aspect-ratio: 4 / 3;
+  }
+
+  .team-card-back {
+    min-height: 340px;
+    margin-top: 1px;
+    padding: 28px 24px;
+  }
+
+  .team-card-glow:hover .team-card-inner {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card-inner,
+  .team-card-glow {
+    transition: none;
+  }
+}
