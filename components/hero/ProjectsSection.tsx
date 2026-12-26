@@ -226,12 +226,12 @@ export default function ProjectsSection() {
     };
 
     return (
-        <section
+        <section data-dock-theme="light"
             ref={sectionRef}
             id="work"
-            className="w-full overflow-hidden px-5 pb-24 pt-24 sm:px-7 md:px-10 md:pb-0 md:pt-20 lg:px-8 xl:px-10"
+            className="w-full overflow-hidden px-5 pb-24 pt-24 sm:px-7 md:px-10 md:pb-0 md:pt-20 lg:px-8 xl:px-30"
         >
-            <div className="mb-20 flex items-end justify-between gap-5 md:mb-20">
+            <div className="mb-20 w-[1440px] flex items-end justify-between gap-5 md:mb-20">
                 <div>
                     <TextReveal>
                         <span className="font-body text-[10px] uppercase tracking-[0.2em] text-[#777]">

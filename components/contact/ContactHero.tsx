@@ -39,11 +39,11 @@ export default function ContactHero() {
     );
 
     return (
-        <section
+        <section data-dock-theme="light"
             ref={sectionRef}
             className="relative w-full overflow-hidden bg-white px-5 pb-16 pt-36 sm:px-8 md:px-12 md:pb-24 md:pt-20 lg:px-16"
         >
-            <div className="mx-auto w-full">
+            <div className="mx-auto w-[1440px] mt-20">
 
                 <TextReveal>
                     <div className="mb-12 flex items-center justify-between border-b border-[#E8E8E5] pb-5">

@@ -42,7 +42,7 @@ export default function CompanyMarquee() {
   const secondRow = logos.slice(6, 12);
 
   return (
-    <section className="relative w-full overflow-hidden bg-white py-16 md:py-16">
+    <section data-dock-theme="light" className="relative w-full overflow-hidden bg-white py-16 md:py-16">
       <div className="flex flex-col justify-center gap-3 md:gap-5">
 
         {/* First row */}

@@ -59,11 +59,11 @@ export default function ContactForm() {
         "font-body text-[9px] font-medium uppercase tracking-[0.2em] text-[#777777]";
 
     return (
-        <section
+        <section data-dock-theme="light"
             id="contact-form"
             className="relative w-full overflow-hidden bg-white px-5 py-24 sm:px-8 md:px-12 md:py-32 lg:px-16"
         >
-            <div className="mx-auto w-full">
+            <div className="mx-auto w-[1440px]">
 
                 <TextReveal>
                     <div className="mb-16 border-b border-[#E8E8E5] pb-7 md:mb-20">

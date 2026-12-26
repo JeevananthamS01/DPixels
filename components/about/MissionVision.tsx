@@ -13,7 +13,7 @@ const storySteps = [
     title: "A decade of turning ideas into reality.",
     description:
       "Known as Design Pixels, DPIXEL has spent over a decade transforming architectural concepts and product ideas into meaningful visual experiences. What began with a passion for design has grown into a creative visualization studio driven by imagination and innovation.",
-    image: "/images/about/our-story.jpg",
+    image: "/images/about/MV-bgImage.jpg",
     alt: "Architectural visualization studio and creative beginnings",
   },
   {
@@ -23,7 +23,7 @@ const storySteps = [
     title: "Creative minds. One shared vision.",
     description:
       "We are a young and energetic team of professionals who believe in innovative thinking and collaboration. Through architectural knowledge, creative exploration and knowledge-sharing workshops, we create an environment where passionate people grow into creative artists.",
-    image: "/images/about/our-culture.jpg",
+    image: "/images/about/MV-bgImage.jpg",
     alt: "Creative professionals collaborating in a design studio",
   },
   {
@@ -33,7 +33,7 @@ const storySteps = [
     title: "Redefining how the world experiences design.",
     description:
       "We envision a future where architecture and technology come together to create extraordinary experiences. We continually explore new possibilities in visualization, immersive environments and visual storytelling to take creative communication beyond traditional boundaries.",
-    image: "/images/about/our-vision.jpg",
+    image: "/images/about/MV-bgImage.jpg",
     alt: "Contemporary architecture representing the future of design",
   },
   {
@@ -43,7 +43,7 @@ const storySteps = [
     title: "Bringing every imagination to life.",
     description:
       "Our mission is to deliver exceptional architectural and product visualization through creativity, technical expertise and attention to detail. From realistic renders to immersive experiences, we turn every concept into a visual story that connects with people.",
-    image: "/images/about/our-mission.jpg",
+    image: "/images/about/MV-bgImage.jpg",
     alt: "Photorealistic architectural visualization",
   },
 ];

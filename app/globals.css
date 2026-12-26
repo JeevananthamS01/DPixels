@@ -232,3 +232,49 @@ html.lenis body {
     transition: none;
   }
 }
+
+
+
+.whatsapp-float {
+  animation: whatsapp-float 3s ease-in-out infinite;
+}
+
+.whatsapp-float::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid rgba(37, 211, 102, 0.55);
+  border-radius: 9999px;
+  animation: whatsapp-pulse 2s ease-out infinite;
+}
+
+.whatsapp-float:hover {
+  animation-play-state: paused;
+}
+
+@keyframes whatsapp-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes whatsapp-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .whatsapp-float::before {
+    animation: none;
+  }
+}

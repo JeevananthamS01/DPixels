@@ -8,9 +8,15 @@ export const metadata: Metadata = { title: "About" };
 export default function AboutPage() {
   return (
     <>
-      <AboutHero />
-      <MissionVision />
-      <OurTeam />
+      <div data-dock-theme="light">
+        <AboutHero />
+      </div>
+      <div data-dock-theme="dark">
+        <MissionVision />
+      </div>
+      <div data-dock-theme="light">
+        <OurTeam />
+      </div>
     </>
   );
 }

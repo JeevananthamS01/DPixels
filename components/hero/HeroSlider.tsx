@@ -1,11 +1,10 @@
-
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const slides = [
   {
-    src: "video/banner-video.mp4",
+    src: "/video/banner-video.mp4",
     poster: "/images/hero-01.jpg",
     alt: "Architectural visualization cinematic video",
   },
@@ -25,31 +24,60 @@ export default function HeroSlider() {
   const [index, setIndex] = useState(0);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
-  useEffect(() => {
+  const playActiveVideo = useCallback(() => {
     videoRefs.current.forEach((video, i) => {
       if (!video) return;
 
       if (i === index) {
-        video.currentTime = 0;
-        video.play().catch(() => {});
+        video.play().catch(() => { });
       } else {
         video.pause();
       }
     });
   }, [index]);
 
+  useEffect(() => {
+    videoRefs.current.forEach((video, i) => {
+      if (!video) return;
+
+      if (i === index) {
+        video.currentTime = 0;
+        video.play().catch(() => { });
+      } else {
+        video.pause();
+      }
+    });
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        playActiveVideo();
+      }
+    };
+
+    const handlePageShow = () => {
+      playActiveVideo();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pageshow", handlePageShow);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pageshow", handlePageShow);
+    };
+  }, [index, playActiveVideo]);
+
   const nextSlide = () => {
     setIndex((current) => (current + 1) % slides.length);
   };
 
   return (
-    <section className="relative h-svh w-full overflow-hidden bg-[#171717]">
+    <section className="relative isolate h-svh w-full overflow-hidden bg-ink">
       {slides.map((slide, i) => (
         <div
           key={slide.src}
-          className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${
-            i === index ? "opacity-100" : "pointer-events-none opacity-0"
-          }`}
+          className={`pointer-events-none absolute inset-0 transition-opacity duration-1200 ease-in-out ${i === index ? "opacity-100" : "opacity-0"
+            }`}
         >
           <video
             ref={(el) => {
@@ -60,27 +88,13 @@ export default function HeroSlider() {
             aria-label={slide.alt}
             muted
             playsInline
+            autoPlay={i === index}
             preload={i === 0 ? "auto" : "metadata"}
-            onEnded={nextSlide}
+            onEnded={i === index ? nextSlide : undefined}
             className="h-full w-full object-cover"
           />
         </div>
       ))}
-
-      <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-3">
-        {slides.map((slide, i) => (
-          <button
-            key={slide.src}
-            type="button"
-            aria-label={`Show slide ${i + 1}`}
-            aria-current={i === index}
-            onClick={() => setIndex(i)}
-            className={`h-1.5 w-7 rounded-full transition-all duration-300 ${
-              i === index ? "bg-white" : "bg-white/40"
-            }`}
-          />
-        ))}
-      </div>
     </section>
   );
 }

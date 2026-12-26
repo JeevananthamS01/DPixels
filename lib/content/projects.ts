@@ -1,4 +1,10 @@
 
+import type {
+  GalleryItem,
+  Comparison,
+  VideoAsset,
+} from "@/types/content";
+
 export interface PortfolioProject {
   slug: string;
   title: string;
@@ -7,6 +13,10 @@ export interface PortfolioProject {
   year: string;
   image: string;
   alt: string;
+  summary?: string;
+  gallery?: GalleryItem[];
+  comparison?: Comparison;
+  video?: VideoAsset;
 }
 
 export const projects: PortfolioProject[] = [

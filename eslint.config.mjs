@@ -18,6 +18,9 @@ const eslintConfig = defineConfig([
       "react/no-unescaped-entities": "off",
     },
   },
+  {
+    "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
+  },
 ]);
 
 export default eslintConfig;

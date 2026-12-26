@@ -1,10 +1,11 @@
-
 import type { Metadata } from "next";
 import { Instrument_Serif, Work_Sans } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ScrollNavDock from "@/components/layout/ScrollNavDock";
+import WhatsAppButton from "@/components/layout/WhatsAppButton";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -43,6 +44,8 @@ export default function RootLayout({
           <Header />
           {children}
           <Footer />
+          <ScrollNavDock />
+          <WhatsAppButton />
         </SmoothScroll>
       </body>
     </html>

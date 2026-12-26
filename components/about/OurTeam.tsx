@@ -6,7 +6,7 @@ import TextReveal from "@/components/animations/TextReveal";
 
 export default function OurTeam() {
     return (
-        <section className="relative w-full overflow-hidden bg-white px-5 py-24 sm:px-8 md:px-12 md:py-32 lg:px-16">
+        <section className="relative w-full overflow-hidden bg-white px-5 py-24 sm:px-8 md:px-12 md:py-20 lg:px-16">
             <div className="mx-auto w-full">
 
                 <TextReveal>
@@ -36,9 +36,10 @@ export default function OurTeam() {
                             <div className="team-card-face team-card-front absolute inset-0 overflow-hidden rounded-2xl bg-[#F6F6F4]">
 
                                 <Image
-                                    src="/images/about/core-team.jpg"
+                                    src="/images/about/our-team-img.jpg"
                                     alt="DPIXEL creative team"
                                     fill
+                                    priority
                                     sizes="(max-width: 768px) 100vw, 900px"
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                                 />
