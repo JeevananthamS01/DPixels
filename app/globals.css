@@ -291,3 +291,33 @@ html.lenis body {
   display: inline-block;
   will-change: transform, opacity;
 }
+
+
+/* Minimal Black Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #fff #171717;
+}
+
+html::-webkit-scrollbar {
+  width: 4px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #171717;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #fff;
+  border-radius: 0;
+}
+
+html::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html::-webkit-scrollbar-corner {
+  background: #171717;
+}

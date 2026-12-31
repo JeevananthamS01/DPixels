@@ -1,216 +1,268 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useAnimationControls } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const services = [
   {
     id: 1,
     title: "3D Visualization",
     href: "/services/3d-visualization/",
-    position: "left-[18%] top-[12%]",
-    rotate: -9,
-    width: "w-[230px]",
-    x: [0, 25, -15, 20, 0],
-    y: [0, -18, 15, 25, 0],
-    duration: 13,
+    description:
+      "We transform architectural concepts into realistic visual experiences through detailed materials, lighting, textures and cinematic compositions.",
   },
   {
     id: 2,
     title: "Interior Design",
     href: "/services/interior-design/",
-    position: "right-[18%] top-[12%]",
-    rotate: 5,
-    width: "w-[240px]",
-    x: [0, -20, 20, -12, 0],
-    y: [0, 20, -15, 12, 0],
-    duration: 16,
+    description:
+      "We create thoughtful interiors that balance aesthetics, functionality and comfort. From concept development to material selection.",
   },
   {
     id: 3,
     title: "Architectural Design",
     href: "/services/architectural-design/",
-    position: "right-[5%] top-[42%]",
-    rotate: 0,
-    width: "w-[260px]",
-    x: [0, -20, 15, -25, 0],
-    y: [0, 15, 25, -12, 0],
-    duration: 19,
+    description:
+      "We shape distinctive architectural environments through considered design, spatial planning and creative thinking.",
   },
   {
     id: 4,
     title: "3D Walkthroughs",
     href: "/services/3d-walkthroughs/",
-    position: "right-[18%] bottom-[12%]",
-    rotate: 7,
-    width: "w-[240px]",
-    x: [0, 25, -12, 20, 0],
-    y: [0, -20, 12, -15, 0],
-    duration: 15,
+    description:
+      "Our cinematic walkthroughs bring movement, atmosphere, lighting and spatial experiences together to create an immersive visual journey.",
   },
   {
     id: 5,
     title: "AR / VR",
     href: "/services/ar-vr/",
-    position: "left-[18%] bottom-[12%]",
-    rotate: -8,
-    width: "w-[210px]",
-    x: [0, -15, 25, -12, 0],
-    y: [0, 18, -22, 15, 0],
-    duration: 18,
+    description:
+      "Explore new dimensions through immersive augmented and virtual reality experiences.",
   },
   {
     id: 6,
     title: "Drone & CGI",
     href: "/services/drone-cgi/",
-    position: "left-[5%] top-[42%]",
-    rotate: 0,
-    width: "w-[220px]",
-    x: [0, -25, 15, -10, 0],
-    y: [0, -15, 22, -18, 0],
-    duration: 14,
+    description:
+      "Combining aerial perspectives and computer-generated imagery to create compelling visual stories.",
   },
 ];
 
-type Service = (typeof services)[number];
-
-function FloatingCard({
-  service,
-  containerRef,
-}: {
-  service: Service;
-  containerRef: React.RefObject<HTMLElement | null>;
-}) {
-  const controls = useAnimationControls();
-  const hasDragged = useRef(false);
-  const [isDragging, setIsDragging] = useState(false);
-
-  const startFloating = () => {
-    controls.start({
-      x: service.x,
-      y: service.y,
-      rotate: [
-        service.rotate,
-        service.rotate + 3,
-        service.rotate - 3,
-        service.rotate + 2,
-        service.rotate,
-      ],
-      transition: {
-        duration: service.duration,
-        ease: "easeInOut",
-        repeat: Infinity,
-        repeatType: "mirror",
-      },
-    });
-  };
-
-  return (
-    <motion.div
-      drag
-      dragConstraints={containerRef}
-      dragElastic={0.03}
-      dragMomentum
-      dragTransition={{
-        power: 0.3,
-        timeConstant: 250,
-        bounceStiffness: 500,
-        bounceDamping: 35,
-      }}
-      onDragStart={() => {
-        hasDragged.current = true;
-        setIsDragging(true);
-        controls.stop();
-      }}
-      onDragEnd={() => {
-        setIsDragging(false);
-
-        window.setTimeout(() => {
-          hasDragged.current = false;
-        }, 250);
-
-        startFloating();
-      }}
-      whileDrag={{
-        scale: 1.05,
-        zIndex: 100,
-      }}
-      className={`absolute z-10 ${service.position} ${service.width} max-w-[75vw] cursor-grab touch-none select-none active:cursor-grabbing`}
-    >
-      <motion.a
-        href={service.href}
-        animate={controls}
-        initial={{ rotate: service.rotate }}
-        onViewportEnter={startFloating}
-        viewport={{ once: true }}
-        onClick={(event) => {
-          if (hasDragged.current) {
-            event.preventDefault();
-            event.stopPropagation();
-          }
-        }}
-        whileHover={
-          !isDragging
-            ? {
-                scale: 1.07,
-                rotate:
-                  service.rotate > 0 ? service.rotate + 4 : service.rotate - 4,
-              }
-            : undefined
-        }
-        className="group block w-full"
-        style={{
-          WebkitTapHighlightColor: "transparent",
-        }}
-      >
-        <div className="relative flex min-h-[78px] items-center justify-center overflow-hidden rounded-full bg-white/25 px-5 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.10),inset_0_1px_1px_rgba(255,255,255,0.8)] backdrop-blur-xl transition-all duration-500 group-hover:border-white/90 group-hover:bg-white/40 group-hover:shadow-[0_15px_40px_rgba(0,0,0,0.16),inset_0_1px_2px_rgba(255,255,255,0.9)]">
-          <span className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-br from-white/50 via-white/15 to-white/5" />
-
-          <span className="pointer-events-none absolute inset-[1px] rounded-full border border-white/20" />
-
-          <span className="relative z-10 whitespace-nowrap text-center font-body text-[clamp(14px,1.5vw,18px)] font-semibold uppercase tracking-[-0.04em] text-[#fff] transition-transform duration-300 group-hover:-translate-y-2">
-            {service.title}
-          </span>
-
-          <span className="pointer-events-none absolute bottom-2.5 left-0 right-0 z-10 translate-y-2 text-center font-body text-[7px] font-medium uppercase tracking-[0.2em] text-black/55 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            CLICK TO EXPLORE ↗
-          </span>
-        </div>
-      </motion.a>
-    </motion.div>
-  );
-}
-
 export default function ServiceHero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const activeIndexRef = useRef(2);
+
+  const [activeIndex, setActiveIndex] = useState(2);
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+
+      if (!section) return;
+
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: () => `+=${window.innerHeight * 3}`,
+        pin: true,
+        scrub: false,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+
+        onUpdate: (self) => {
+          const nextIndex = Math.min(
+            services.length - 1,
+            Math.floor(self.progress * services.length),
+          );
+
+          if (activeIndexRef.current !== nextIndex) {
+            activeIndexRef.current = nextIndex;
+            setActiveIndex(nextIndex);
+            setExpandedIndex(null);
+          }
+        },
+      });
+    },
+    {
+      scope: sectionRef,
+    },
+  );
+
+  const handleServiceClick = (index: number) => {
+    activeIndexRef.current = index;
+    setActiveIndex(index);
+
+    setExpandedIndex((current) => (current === index ? null : index));
+  };
 
   return (
     <section
       ref={sectionRef}
-      data-dock-theme="light"
-      className="relative h-[85svh] min-h-[650px] w-full overflow-hidden bg-white md:h-screen"
+      data-dock-theme="dark"
+      className="relative flex h-[100svh] min-h-[650px] w-full items-center justify-center overflow-hidden bg-[#171411] text-white"
     >
-      <div className="pointer-events-none absolute inset-0 z-0">
+      {/* Background Video */}
+      <div className="pointer-events-none absolute inset-0">
         <video
           autoPlay
           loop
           muted
           playsInline
+          preload="auto"
           src="/service-hero.mp4"
           aria-hidden="true"
           className="h-full w-full object-cover"
         />
       </div>
 
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-white/10" />
+      {/* Background Overlays */}
+      <div className="pointer-events-none absolute inset-0 bg-black/45" />
 
-      {services.map((service) => (
-        <FloatingCard
-          key={service.id}
-          service={service}
-          containerRef={sectionRef}
-        />
-      ))}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-black/30" />
+
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40" />
+
+      {/* Services Navigation */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 sm:px-10 md:px-16">
+        <nav
+          aria-label="Our services"
+          className="flex w-full max-w-[600px] flex-col items-center"
+        >
+          {services.map((service, index) => {
+            const isActive = activeIndex === index;
+            const isExpanded = expandedIndex === index;
+
+            return (
+              <div
+                key={service.id}
+                className="flex w-full flex-col items-center"
+              >
+                {/* Service Title */}
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  onClick={() => handleServiceClick(index)}
+                  className="group flex w-full items-center justify-center gap-3 py-3 text-center outline-none md:py-4"
+                >
+                  <motion.span
+                    animate={{
+                      opacity: isActive ? 1 : 0.42,
+                      scale: isActive ? 1 : 0.96,
+                    }}
+                    transition={{
+                      duration: 0.2,
+                      ease: "easeOut",
+                    }}
+                    className={`font-display leading-tight tracking-[-0.045em] transition-colors duration-200 ${
+                      isActive
+                        ? "text-[clamp(1.8rem,4vw,3.5rem)] text-white"
+                        : "text-[clamp(1.15rem,2.2vw,1.9rem)] text-white/65 group-hover:text-white"
+                    }`}
+                  >
+                    {service.title}
+                  </motion.span>
+
+                  {/* Correct Arrow Direction */}
+                  <AnimatePresence mode="wait">
+                    {isActive && (
+                      <motion.span
+                        key={isExpanded ? "down" : "right"}
+                        initial={{
+                          opacity: 0,
+                          y: -3,
+                        }}
+                        animate={{
+                          opacity: 1,
+                          y: 0,
+                        }}
+                        exit={{
+                          opacity: 0,
+                          y: 3,
+                        }}
+                        transition={{
+                          duration: 0.2,
+                        }}
+                        className="ml-1 inline-flex shrink-0 items-center justify-center text-lg leading-none text-white md:ml-2 md:text-xl"
+                      >
+                        {isExpanded ? "↓" : "→"}
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </button>
+
+                {/* Expandable Content */}
+                <AnimatePresence initial={false}>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{
+                        height: 0,
+                        opacity: 0,
+                        y: -5,
+                      }}
+                      animate={{
+                        height: "auto",
+                        opacity: 1,
+                        y: 0,
+                      }}
+                      exit={{
+                        height: 0,
+                        opacity: 0,
+                        y: -5,
+                      }}
+                      transition={{
+                        duration: 0.25,
+                        ease: "easeOut",
+                      }}
+                      className="w-full overflow-hidden"
+                    >
+                      <div className="mx-auto flex max-w-[430px] flex-col items-center px-4 pb-6 pt-2 text-center">
+                        <p className="font-body text-xs leading-[1.9] text-white/75 md:text-sm">
+                          {service.description}
+                        </p>
+
+                        <a
+                          href={service.href}
+                          className="group mt-5 inline-flex items-center gap-3 border-b border-white/50 pb-1.5 font-body text-[10px] uppercase tracking-[0.15em] text-white transition-all duration-300 hover:border-white/90 hover:text-white/65 md:text-xs"
+                        >
+                          Explore Project
+                          <span className="text-base transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                            ↗
+                          </span>
+                        </a>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </nav>
+
+        {/* Scroll Indicator */}
+        <div className="pointer-events-none absolute -bottom-[12svh] left-1/2 flex -translate-x-1/2 flex-col items-center gap-2">
+          <span className="font-body text-[8px] uppercase tracking-[0.2em] text-white/40">
+            Scroll to explore
+          </span>
+
+          <motion.span
+            animate={{ y: [0, 7, 0] }}
+            transition={{
+              duration: 1.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="text-sm text-white/60"
+          >
+            ↓
+          </motion.span>
+        </div>
+      </div>
     </section>
   );
 }
